@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Aldiya B | Contact Card</title>
+  <style>
+    :root { color-scheme: light; --ink:#171717; --muted:#777; --line:#e8e6e1; --paper:#f6f5f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:28px 16px; display:grid; place-items:center;
+      background:var(--paper); color:var(--ink); font-family:Arial, Helvetica, sans-serif; }
+    main { width:min(100%, 480px); background:#fff; border:1px solid #e7e5df; border-radius:22px;
+      padding:36px 28px 28px; box-shadow:0 18px 55px rgba(0,0,0,.06); }
+    header { text-align:center; padding:8px 0 26px; border-bottom:1px solid var(--line); }
+    h1 { margin:0; font-size:clamp(30px,8vw,42px); letter-spacing:.08em; font-weight:700; }
+    .eyebrow { margin:12px 0 0; font-size:11px; letter-spacing:.2em; color:var(--muted); }
+    .item { padding:21px 0; border-bottom:1px solid var(--line); }
+    .label { display:block; margin-bottom:10px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.14em; }
+    .value-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .value { min-width:0; overflow-wrap:anywhere; font-size:16px; line-height:1.5; }
+    button { flex:none; border:1px solid #d7d5cf; border-radius:999px; padding:9px 14px;
+      background:#fff; color:#222; font-size:12px; font-weight:700; cursor:pointer; }
+    button:focus-visible, a:focus-visible { outline:3px solid #8ba8d8; outline-offset:3px; }
+    a { color:#174f91; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+    footer { padding-top:24px; text-align:center; color:var(--muted); font-size:10px; letter-spacing:.16em; }
+    #status { min-height:18px; margin-top:10px; text-align:center; color:#315d40; font-size:12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Aldiya B</h1>
+      <p class="eyebrow">PERSONAL CONTACT CARD</p>
+    </header>
+    <section class="item">
+      <span class="label">NAME</span>
+      <div class="value">Aldiya B</div>
+    </section>
+    <section class="item">
+      <span class="label">PHONE NUMBER</span>
+      <div class="value-row">
+        <a class="value" href="tel:+918610142937" id="phone">+91 8610142937</a>
+        <button type="button" data-copy="phone">Copy</button>
+      </div>
+    </section>
+    <section class="item">
+      <span class="label">EMAIL ADDRESS</span>
+      <div class="value-row">
+        <a class="value" href="mailto:alldiyabobby17@gmail.com" id="email">alldiyabobby17@gmail.com</a>
+        <button type="button" data-copy="email">Copy</button>
+      </div>
+    </section>
+    <section class="item">
+      <span class="label">LINKEDIN ID</span>
+      <div class="value">
+        <a href="https://www.linkedin.com/in/alldiya-bobby-1469a9321/" target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/alldiya-bobby-1469a9321/
+        </a>
+      </div>
+    </section>
+    <section class="item">
+      <span class="label">GITHUB ID</span>
+      <div class="value">
+        <a href="https://github.com/alldiyabobby17-max" target="_blank" rel="noopener noreferrer">
+          github.com/alldiyabobby17-max
+        </a>
+      </div>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+    <footer>THANK YOU FOR CONNECTING</footer>
+  </main>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const value = document.getElementById(button.dataset.copy).textContent.trim();
+        try {
+          await navigator.clipboard.writeText(value);
+          document.getElementById("status").textContent = "Copied to clipboard.";
+        } catch (e) {
+          const field = document.createElement("textarea");
+          field.value = value; document.body.appendChild(field);
+          field.select(); document.execCommand("copy"); field.remove();
+          document.getElementById("status").textContent = "Copied to clipboard.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
